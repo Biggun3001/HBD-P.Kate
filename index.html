@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD Best Sister Ever</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-pink: #ff85a2;
+            --deep-red: #ff4d6d;
+            --gold: #ffd700;
+            --glass: rgba(255, 255, 255, 0.2);
+        }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            font-family: 'Kanit', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .page {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: none; flex-direction: column;
+            justify-content: center; align-items: center;
+            opacity: 0; transition: all 1s ease;
+            padding: 20px; box-sizing: border-box;
+        }
+
+        .active { display: flex; opacity: 1; }
+
+        /* --- กล่องของขวัญแบบ Luxury --- */
+        .gift-container {
+            position: relative; width: 200px; height: 200px;
+            cursor: pointer; transition: transform 0.3s;
+        }
+        .gift-container:hover { transform: scale(1.05); }
+
+        .box-body {
+            position: absolute; bottom: 0; width: 200px; height: 150px;
+            background: var(--deep-red); border-radius: 0 0 15px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .box-lid {
+            position: absolute; top: 10px; left: -10px;
+            width: 220px; height: 50px; background: var(--deep-red);
+            border-radius: 10px; z-index: 5; transition: 0.5s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .ribbon-v {
+            position: absolute; left: 50%; transform: translateX(-50%);
+            width: 40px; height: 100%; background: #fff;
+        }
+        .bow {
+            position: absolute; top: -35px; left: 50%; transform: translateX(-50%);
+            width: 80px; height: 50px; display: flex; justify-content: center; z-index: 4;
+        }
+        .bow-loop {
+            width: 45px; height: 45px; border: 8px solid #fff;
+            border-radius: 50% 50% 0 50%; transform: rotate(45deg);
+        }
+        .bow-loop-r { border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+
+        .gift-container:hover .box-lid { transform: translateY(-30px) rotate(-5deg); }
+
+        /* --- แกลเลอรีรูปครอบครัว --- */
+        .family-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px; max-width: 800px; width: 100%;
+        }
+        .photo-frame {
+            background: white; padding: 10px; border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            transform: rotate(var(--r)); transition: 0.3s;
+        }
+        .photo-frame:hover { transform: scale(1.1) rotate(0deg); z-index: 10; }
+        .photo-frame img { width: 100%; height: 150px; object-fit: cover; border-radius: 5px; }
+
+        /* --- ปุ่มกด --- */
+        .nav-btn {
+            background: white; border: none; padding: 15px 40px;
+            border-radius: 50px; font-weight: 600; color: var(--deep-red);
+            margin-top: 40px; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: 0.3s;
+        }
+        .nav-btn:hover { background: var(--deep-red); color: white; transform: translateY(-5px); }
+
+        /* --- หน้าคำอวยพร Glassmorphism --- */
+        .message-card {
+            background: var(--glass); backdrop-filter: blur(15px);
+            padding: 50px; border-radius: 40px; border: 1px solid rgba(255,255,255,0.3);
+            text-align: center; max-width: 600px; color: #444;
+        }
+
+        h1 { font-family: 'Caveat'; font-size: 3.5rem; color: white; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="page active">
+        <h1 style="text-shadow: 0 10px 20px rgba(0,0,0,0.1);">A Special Gift for P'Kate ✨</h1>
+        <div class="gift-container" onclick="openGift()">
+            <div class="bow">
+                <div class="bow-loop"></div>
+                <div class="bow-loop-r"></div>
+            </div>
+            <div class="box-lid"><div class="ribbon-v" style="height: 50px;"></div></div>
+            <div class="box-body"><div class="ribbon-v"></div></div>
+        </div>
+        <p style="color: white; margin-top: 30px; letter-spacing: 2px;">แตะเพื่อเปิดความสุข</p>
+    </div>
+
+    <div id="page2" class="page">
+        <h1 style="color: #ff4d6d;">Family & Memories</h1>
+       <div class="family-grid">
+    <div class="photo-frame" style="--r: -3deg;">
+        <img src="IMG_1836.jpg" alt="รูปคู่">
+        <p>รูปคู่</p>
+    </div>
+    <div class="photo-frame" style="--r: 4deg;">
+        <img src="IMG_1837.jpg" alt="ทริปครอบครัว">
+        <p>ทริปครอบครัว</p>
+    </div>
+    <div class="photo-frame" style="--r: -2deg;">
+        <img src="IMG_1838.jpg" alt="พี่สาวที่น่ารัก">
+        <p>พี่สาวที่น่ารัก</p>
+    </div>
+</div>
+        <button class="nav-btn" onclick="goToPage(3)">มีอะไรจะบอกอีกนะ 👉</button>
+    </div>
+
+    <div id="page3" class="page">
+        <div class="message-card">
+            <h2 style="font-family: 'Caveat'; font-size: 3rem; color: #ff4d6d; margin-top:0;">Happy Birthday!</h2>
+            <p id="typewriter" style="font-size: 1.2rem; min-height: 120px; line-height: 1.8;"></p>
+            <button class="nav-btn" onclick="goToPage(1)">ดูอีกครั้ง ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        function openGift() {
+            fireConfetti();
+            const gift = document.querySelector('.gift-container');
+            gift.style.transform = 'scale(0) rotate(360deg)';
+            gift.style.opacity = '0';
+            setTimeout(() => goToPage(2), 600);
+        }
+
+        function goToPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            setTimeout(() => {
+                document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+                const next = document.getElementById('page' + num);
+                next.style.display = 'flex';
+                setTimeout(() => next.classList.add('active'), 50);
+            }, 800);
+
+            if(num === 3) {
+                startTypewriter("ถึงพี่เกดที่แสนดีที่สุด... ขอบคุณที่เติบโตมาอย่างดีและเป็นแรงบันดาลใจให้คนในครอบครัวเสมอ ขอบคุณที่ช่วยดูแลหนูตลอดที่ผ่านมาถึงจะไม่ค่อยมีอะไรให้แต่อันนี้ตั้งใจทำสุดๆเลย ขอให้ปีนี้เป็นปีที่มีแต่รอยยิ้ม สุขภาพแข็งแรง และประสบความสำเร็จในทุกเรื่องที่ตั้งใจนะ รักพี่เกดสุดในโลกเลย!");
+            }
+        }
+
+        function startTypewriter(text) {
+            const el = document.getElementById('typewriter');
+            el.innerHTML = ""; let i = 0;
+            const typing = setInterval(() => {
+                el.innerHTML += text[i]; i++;
+                if(i >= text.length) clearInterval(typing);
+            }, 50);
+        }
+
+        function fireConfetti() {
+            confetti({
+                particleCount: 200,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff85a2', '#ff4d6d', '#ffd700', '#ffffff']
+            });
+        }
+    </script>
+</body>
+</html>
